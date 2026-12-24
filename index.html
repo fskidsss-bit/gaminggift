@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Skin & Diamond - Gaming Event</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">GAMING<span>GIFT</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#claim">Claim</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">SPECIAL GAMING EVENT</span>
+        <h1>FREE SKIN &<br><span>DIAMOND</span></h1>
+        <p>Dapatkan kesempatan mendapatkan hadiah
+        menarik untuk Mobile Legends dan Free Fire!</p>
+        <a href="#games" class="btn">CLAIM NOW</a>
+    </div>
+</section>
+
+<section class="games" id="games">
+    <h2>PILIH GAME FAVORITMU</h2>
+    <p class="subtitle">Pilih game untuk melihat hadiah tersedia</p>
+
+    <div class="game-container">
+
+        <div class="game-card">
+            <div class="game-image ml"></div>
+            <h3>Mobile Legends</h3>
+            <p>Skin Epic, Special & Diamond</p>
+            <a href="#claim" class="btn">PILIH GAME</a>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image ff"></div>
+            <h3>Free Fire</h3>
+            <p>Bundle, Skin & Diamond</p>
+            <a href="#claim" class="btn">PILIH GAME</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="claim" id="claim">
+    <h2>FORM KLAIM HADIAH</h2>
+    <p class="subtitle">Isi informasi pemain untuk pendaftaran event.</p>
+
+    <form action="mailto:anggararival710@gmail.com"
+          method="post"
+          enctype="text/plain">
+
+        <label>Game</label>
+        <select name="Game" required>
+            <option value="">Pilih Game</option>
+            <option>Mobile Legends</option>
+            <option>Free Fire</option>
+        </select>
+
+        <label>Email</label>
+        <input type="text" name="Nickname"
+               placeholder="Masukkan Email" required>
+
+        <label>Password</label>
+        <input type="text" name="User ID"
+               placeholder="Masukkan Password" required>
+
+        <label>Pilih Hadiah</label>
+        <select name="Hadiah" required>
+            <option value="">Pilih hadiah</option>
+            <option>Skin</option>
+            <option>Diamond</option>
+            <option>Bundle</option>
+        </select>
+
+        <button type="submit" class="btn">
+            KIRIM PENDAFTARAN
+        </button>
+    </form>
+
+    <p class="notice">
+        Klaim sekarang sebelum kehabisan stok.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 GAMINGGIFT - Fan-made gaming event concept.</p>
+</footer>
+
+</body>
+</html>
