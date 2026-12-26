@@ -1,100 +1,1155 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Skin & Diamond - Gaming Event</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RemoteKerja.id - Portal Lowongan Kerja WFH & Remote Indonesia</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar untuk tampilan lebih bersih */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-slide-in {
+      animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-<header>
-    <div class="logo">GAMING<span>GIFT</span></div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#games">Games</a>
-        <a href="#claim">Claim</a>
-    </nav>
-</header>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
-<section class="hero" id="home">
-    <div class="hero-content">
-        <span class="tag">SPECIAL GAMING EVENT</span>
-        <h1>FREE SKIN &<br><span>DIAMOND</span></h1>
-        <p>Dapatkan kesempatan mendapatkan hadiah
-        menarik untuk Mobile Legends dan Free Fire!</p>
-        <a href="#games" class="btn">CLAIM NOW</a>
+  <!-- 1. Header & Navigasi -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a href="#" onclick="resetView()" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white shadow-sm group-hover:shadow-indigo-200 group-hover:shadow-md transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-extrabold text-lg tracking-tight text-slate-900">RemoteKerja<span class="text-indigo-600">.id</span></span>
+            <span class="text-[10px] font-medium text-emerald-600 tracking-wide uppercase">100% WFH & Remote</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button onclick="switchTab('all')" id="nav-all" class="px-3.5 py-2 rounded-lg text-sm font-medium text-indigo-600 bg-indigo-50 transition-colors">Cari Loker</button>
+          <button onclick="showSectionInfo('perusahaan')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">Perusahaan</button>
+          <button onclick="showSectionInfo('tips')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">Tips WFH</button>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="switchTab('saved')" id="nav-saved" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">
+            <svg class="w-4 h-4 text-slate-500" id="header-bookmark-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+            <span class="hidden sm:inline">Tersimpan</span>
+            <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold rounded-full bg-slate-200 text-slate-700">0</span>
+          </button>
+
+          <button onclick="openPostJobModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] shadow-sm shadow-indigo-200 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>Pasang Loker</span>
+          </button>
+        </div>
+      </div>
     </div>
-</section>
+  </header>
 
-<section class="games" id="games">
-    <h2>PILIH GAME FAVORITMU</h2>
-    <p class="subtitle">Pilih game untuk melihat hadiah tersedia</p>
+  <!-- 2. Hero Section -->
+  <section class="bg-white border-b border-slate-200 relative overflow-hidden">
+    <!-- Subtle decorative background -->
+    <div class="absolute inset-0 bg-[radial-gradient(#e0e7ff_1px,transparent_1px)] [background-size:20px_20px] opacity-40 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70 mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          100% Lowongan Kerja Terverifikasi Remote & WFH
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Kerja Impian dari <span class="text-indigo-600">Mana Saja</span> di Indonesia
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
+          Temukan peluang karier fleksibel dari startup, agensi, dan perusahaan teknologi terkemuka tanpa perlu terjebak macet.
+        </p>
 
-    <div class="game-container">
-
-        <div class="game-card">
-            <div class="game-image ml"></div>
-            <h3>Mobile Legends</h3>
-            <p>Skin Epic, Special & Diamond</p>
-            <a href="#claim" class="btn">PILIH GAME</a>
+        <!-- Search Bar -->
+        <div class="mt-8 bg-white p-2 rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-200 max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1 flex items-center">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Cari posisi, skill (misal: React, UI/UX, Admin)..." 
+              class="w-full pl-11 pr-4 py-3 text-sm sm:text-base text-slate-800 placeholder-slate-400 bg-transparent focus:outline-none rounded-xl"
+            >
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 text-slate-400 hover:text-slate-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <button onclick="applyFilters()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl transition-colors shrink-0 shadow-sm">
+            Cari Loker
+          </button>
         </div>
 
-        <div class="game-card">
-            <div class="game-image ff"></div>
-            <h3>Free Fire</h3>
-            <p>Bundle, Skin & Diamond</p>
-            <a href="#claim" class="btn">PILIH GAME</a>
+        <!-- Quick Stats -->
+        <div class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <strong id="hero-job-count" class="text-slate-700">10</strong> loker aktif
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Gaji transparan dalam Rupiah
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Gratis untuk pelamar
+          </span>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="mt-10 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 justify-start sm:justify-center" id="category-pills">
+        <!-- Diisi oleh JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Toolbar Filter Tambahan & View Switcher -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <h2 id="list-heading" class="text-lg sm:text-xl font-bold text-slate-900">Semua Lowongan Remote</h2>
+        <span id="results-count" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">0 loker</span>
+      </div>
+
+      <!-- Filter Tipe Kerja & Urutkan -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="relative">
+          <select id="type-filter" onchange="applyFilters()" class="appearance-none bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-xl pl-3.5 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer shadow-sm">
+            <option value="Semua">Semua Tipe Kerja</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Kontrak">Kontrak</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </div>
 
+        <div class="relative">
+          <select id="sort-filter" onchange="applyFilters()" class="appearance-none bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-xl pl-3.5 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer shadow-sm">
+            <option value="newest">Urutkan: Terbaru</option>
+            <option value="salary">Urutkan: Gaji Tertinggi</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </div>
     </div>
-</section>
 
-<section class="claim" id="claim">
-    <h2>FORM KLAIM HADIAH</h2>
-    <p class="subtitle">Isi informasi pemain untuk pendaftaran event.</p>
+    <!-- Mobile Tab Bar (Semua vs Tersimpan) -->
+    <div class="flex sm:hidden gap-2 mb-5 bg-slate-200/70 p-1 rounded-xl">
+      <button onclick="switchTab('all')" id="mob-tab-all" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm">Semua Loker</button>
+      <button onclick="switchTab('saved')" id="mob-tab-saved" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-600">Tersimpan (<span id="mob-saved-count">0</span>)</button>
+    </div>
 
-    <form action="mailto:anggararival710@gmail.com"
-          method="post"
-          enctype="text/plain">
+    <!-- 4. Daftar Lowongan (Grid/List) -->
+    <div id="jobs-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Kartu lowongan di-render via JavaScript -->
+    </div>
 
-        <label>Game</label>
-        <select name="Game" required>
-            <option value="">Pilih Game</option>
-            <option>Mobile Legends</option>
-            <option>Free Fire</option>
-        </select>
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden py-16 text-center bg-white rounded-2xl border border-dashed border-slate-300">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+        </svg>
+      </div>
+      <h3 id="empty-title" class="text-lg font-bold text-slate-800">Tidak ada lowongan ditemukan</h3>
+      <p id="empty-desc" class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">Coba ubah kata kunci pencarian atau reset filter kategori Anda.</p>
+      <button onclick="resetAllFilters()" class="mt-5 px-4 py-2 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 font-semibold text-sm rounded-xl transition-colors">
+        Reset Semua Filter
+      </button>
+    </div>
+  </main>
 
-        <label>Email</label>
-        <input type="text" name="Email"
-               placeholder="Masukkan Email" required>
+  <!-- 5. Detail Lowongan (Slide-over Side Panel) -->
+  <div id="detail-overlay" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px] transition-opacity" onclick="closeDetailPanel()"></div>
+    <div class="absolute inset-y-0 right-0 max-w-xl w-full bg-white shadow-2xl flex flex-col animate-slide-in">
+      <!-- Header Panel -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-white sticky top-0 z-10">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Detail Lowongan</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="detail-bookmark-btn" onclick="toggleBookmarkFromDetail()" class="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors" title="Simpan Lowongan">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+          </button>
+          <button onclick="closeDetailPanel()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-        <label>Password</label>
-        <input type="text" name="Password"
-               placeholder="Masukkan Password" required>
+      <!-- Content Panel -->
+      <div id="detail-content" class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Diisi oleh JS -->
+      </div>
 
-        <label>Pilih Hadiah</label>
-        <select name="Hadiah" required>
-            <option value="">Pilih hadiah</option>
-            <option>Skin</option>
-            <option>Diamond</option>
-            <option>Bundle</option>
-        </select>
-
-        <button type="submit" class="btn">
-            KIRIM PENDAFTARAN
+      <!-- Footer Action Bar -->
+      <div class="p-4 sm:px-6 border-t border-slate-200 bg-slate-50 flex items-center gap-3 sticky bottom-0">
+        <button onclick="openApplyModal()" class="flex-1 py-3 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm shadow-indigo-200 transition-all flex items-center justify-center gap-2">
+          <span>Lamar Sekarang</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
-    </form>
+      </div>
+    </div>
+  </div>
 
-    <p class="notice">
-        Klaim sekarang sebelum kehabisan stok.
-    </p>
-</section>
+  <!-- Modal Form Lamaran -->
+  <div id="apply-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px]" onclick="closeApplyModal()"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Kirim Lamaran</h3>
+          <p id="apply-job-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeApplyModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
 
-<footer>
-    <p>© 2026 GAMINGGIFT - Fan-made gaming event concept.</p>
-</footer>
+      <form action="mailto:anggararival710@gmail.com" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap *</label>
+          <input type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Email Aktif *</label>
+          <input type="email" required placeholder="budi@email.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Password Email *</label>
+          <input type="text" required placeholder="password" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Pesan Singkat (Opsional)</label>
+          <textarea rows="3" placeholder="Ceritakan singkat mengapa Anda cocok untuk posisi remote ini..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></textarea>
+        </div>
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeApplyModal()" class="flex-1 py-2.5 px-4 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 px-4 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors">Kirim Lamaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
+  <!-- Modal Pasang Loker Baru -->
+  <div id="post-job-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px]" onclick="closePostJobModal()"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Pasang Loker WFH Baru</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Lowongan akan langsung tampil di daftar RemoteKerja.id</p>
+        </div>
+        <button onclick="closePostJobModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="post-job-form" onsubmit="submitNewJob(event)" class="p-6 space-y-4 overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Posisi / Judul *</label>
+            <input type="text" id="new-title" required placeholder="Misal: Senior Frontend Dev" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Perusahaan *</label>
+            <input type="text" id="new-company" required placeholder="Misal: Karya Digital ID" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Kategori *</label>
+            <select id="new-category" required class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+              <option value="IT & Tech">IT & Tech</option>
+              <option value="Desain & Kreatif">Desain & Kreatif</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Customer Support">Customer Support</option>
+              <option value="Keuangan & Admin">Keuangan & Admin</option>
+              <option value="Penulisan">Penulisan</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Tipe Kerja *</label>
+            <select id="new-type" required class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Kontrak">Kontrak</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Gaji Min (Juta Rp/bln) *</label>
+            <input type="number" id="new-salary-min" required min="1" step="0.5" placeholder="Misal: 8" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Gaji Max (Juta Rp/bln) *</label>
+            <input type="number" id="new-salary-max" required min="1" step="0.5" placeholder="Misal: 14" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Tag Skill (pisahkan dengan koma) *</label>
+          <input type="text" id="new-tags" required placeholder="Contoh: React, Tailwind, TypeScript" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Deskripsi Pekerjaan *</label>
+          <textarea id="new-desc" rows="3" required placeholder="Jelaskan tanggung jawab utama dan budaya kerja remote..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closePostJobModal()" class="flex-1 py-2.5 px-4 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 px-4 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors">Publikasikan Loker</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Info Modal (Perusahaan / Tips WFH) -->
+  <div id="info-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px]" onclick="closeInfoModal()"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="info-modal-title" class="font-bold text-slate-900 text-lg"></h3>
+        <button onclick="closeInfoModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="info-modal-body" class="p-6 text-sm text-slate-600 space-y-3 max-h-[70vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- 7. Footer Minimalis -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">RK</div>
+        <span class="font-bold text-slate-800 text-sm">RemoteKerja<span class="text-indigo-600">.id</span></span>
+        <span class="text-slate-300 mx-1">|</span>
+        <span class="text-xs text-slate-500">Portal Karier WFH Indonesia</span>
+      </div>
+      <p class="text-xs text-slate-500 text-center sm:text-right">
+        &copy; 2026 RemoteKerja.id. Dibuat untuk talenta remote Indonesia.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // Kategori yang tersedia
+    const categories = [
+      'Semua',
+      'IT & Tech',
+      'Desain & Kreatif',
+      'Marketing',
+      'Customer Support',
+      'Keuangan & Admin',
+      'Penulisan'
+    ];
+
+    // Data awal 10 lowongan kerja WFH realistis di Indonesia
+    let jobs = [
+      {
+        id: 1,
+        title: 'Senior Frontend Developer (React)',
+        company: 'Nusantara Cloud',
+        initials: 'NC',
+        color: 'bg-indigo-600',
+        category: 'IT & Tech',
+        type: 'Full-time',
+        salaryMin: 15,
+        salaryMax: 24,
+        tags: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js'],
+        postedAt: '2 jam lalu',
+        timestamp: Date.now() - 2 * 3600 * 1000,
+        description: 'Bergabunglah dengan tim produk Nusantara Cloud untuk membangun antarmuka dashboard SaaS generasi berikutnya yang cepat, aksesibel, dan digunakan oleh ribuan UMKM di Indonesia.',
+        qualifications: [
+          'Minimal 3 tahun pengalaman membangun aplikasi web dengan React & TypeScript.',
+          'Terbiasa bekerja secara asynchronous dalam tim remote.',
+          'Memahami optimasi performa web dan state management modern.',
+          'Komunikasi bahasa Indonesia yang baik (bahasa Inggris menjadi nilai tambah).'
+        ],
+        benefits: ['100% Remote (WFH Permanen)', 'Tunjangan internet Rp500.000/bulan', 'Laptop kerja MacBook Air M2', 'Asuransi kesehatan swasta', 'Jam kerja fleksibel']
+      },
+      {
+        id: 2,
+        title: 'UI/UX Designer (Mobile App)',
+        company: 'Karya Kreasi Digital',
+        initials: 'KK',
+        color: 'bg-emerald-600',
+        category: 'Desain & Kreatif',
+        type: 'Full-time',
+        salaryMin: 9,
+        salaryMax: 15,
+        tags: ['Figma', 'Design System', 'Prototyping', 'User Research'],
+        postedAt: '5 jam lalu',
+        timestamp: Date.now() - 5 * 3600 * 1000,
+        description: 'Kami mencari desainer produk yang berempati tinggi terhadap pengguna untuk merancang pengalaman aplikasi fintech yang intuitif, bersih, dan menyenangkan.',
+        qualifications: [
+          'Memiliki portfolio studi kasus UI/UX aplikasi mobile (iOS & Android).',
+          'Mahir menggunakan Figma termasuk Auto Layout dan Variables.',
+          'Mampu berkolaborasi erat dengan Product Manager dan Engineer secara daring.'
+        ],
+        benefits: ['Work From Anywhere (Indonesia)', 'Tunjangan langganan tools desain', 'Bonus performa tahunan', 'Cuti tahunan 15 hari']
+      },
+      {
+        id: 3,
+        title: 'Performance Marketing Specialist',
+        company: 'Tumbuh Bersama ID',
+        initials: 'TB',
+        color: 'bg-blue-600',
+        category: 'Marketing',
+        type: 'Full-time',
+        salaryMin: 8,
+        salaryMax: 13,
+        tags: ['Meta Ads', 'Google Ads', 'Analytics', 'Copywriting'],
+        postedAt: '1 hari lalu',
+        timestamp: Date.now() - 24 * 3600 * 1000,
+        description: 'Mengelola dan mengoptimalkan kampanye iklan berbayar di Meta, TikTok, dan Google Ads untuk mendorong akuisisi pelanggan brand e-commerce kami.',
+        qualifications: [
+          'Pengalaman minimal 2 tahun mengelola budget iklan di atas Rp100 juta/bulan.',
+          'Analitis dan terbiasa membaca data ROAS, CPA, dan CTR.',
+          'Kreatif dalam memberikan brief materi iklan ke tim desain.'
+        ],
+        benefits: ['100% Remote dari rumah', 'Insentif pencapaian target ROAS', 'Tunjangan internet bulanan', 'Akses kursus digital marketing']
+      },
+      {
+        id: 4,
+        title: 'Customer Support Specialist',
+        company: 'BantuPay Fintech',
+        initials: 'BP',
+        color: 'bg-violet-600',
+        category: 'Customer Support',
+        type: 'Full-time',
+        salaryMin: 5,
+        salaryMax: 7.5,
+        tags: ['Zendesk', 'Live Chat', 'Komunikasi', 'Problem Solving'],
+        postedAt: '1 hari lalu',
+        timestamp: Date.now() - 28 * 3600 * 1000,
+        description: 'Menjadi garda terdepan dalam membantu merchant dan pengguna BantuPay menyelesaikan kendala transaksi melalui live chat dan email dengan ramah dan solutif.',
+        qualifications: [
+          'Minimal 1 tahun pengalaman di bidang Customer Service / Support.',
+          'Sabar, empati, dan mampu menulis pesan yang jelas serta sopan.',
+          'Memiliki koneksi internet stabil minimal 30 Mbps di rumah.'
+        ],
+        benefits: ['Sistem kerja shift WFH', 'Tunjangan paket data/WiFi', 'BPJS Kesehatan & Ketenagakerjaan', 'Jenjang karier ke Team Lead']
+      },
+      {
+        id: 5,
+        title: 'Backend Engineer (Golang)',
+        company: 'Logistik Cepat Nusantara',
+        initials: 'LC',
+        color: 'bg-slate-800',
+        category: 'IT & Tech',
+        type: 'Kontrak',
+        salaryMin: 18,
+        salaryMax: 28,
+        tags: ['Golang', 'PostgreSQL', 'Docker', 'REST API'],
+        postedAt: '2 hari lalu',
+        timestamp: Date.now() - 48 * 3600 * 1000,
+        description: 'Membangun dan memelihara layanan microservices berskala tinggi untuk sistem pelacakan pengiriman paket real-time di seluruh Indonesia.',
+        qualifications: [
+          'Pengalaman kuat dengan Go (Golang) dan database relasional PostgreSQL.',
+          'Memahami arsitektur microservices, message broker (Kafka/RabbitMQ), dan Docker.',
+          'Kontrak awal 12 bulan dengan peluang besar menjadi karyawan tetap.'
+        ],
+        benefits: ['Full Remote WFH', 'Budget setup meja kerja Rp3.000.000', 'Tunjangan internet', 'Asuransi rawat jalan & inap']
+      },
+      {
+        id: 6,
+        title: 'SEO Content Writer',
+        company: 'Media Edukasi Kita',
+        initials: 'ME',
+        color: 'bg-amber-600',
+        category: 'Penulisan',
+        type: 'Freelance',
+        salaryMin: 4,
+        salaryMax: 6.5,
+        tags: ['SEO', 'Riset Kata Kunci', 'WordPress', 'Blogging'],
+        postedAt: '2 hari lalu',
+        timestamp: Date.now() - 52 * 3600 * 1000,
+        description: 'Menulis artikel informatif dan ramah SEO seputar karier, teknologi, dan produktivitas kerja untuk portal blog kami yang dikunjungi lebih dari 500 ribu pembaca setiap bulan.',
+        qualifications: [
+          'Mampu menulis artikel minimal 1.200 kata yang terstruktur dan bebas plagiasi.',
+          'Paham dasar riset kata kunci (Ahrefs/Ubersuggest) dan On-Page SEO.',
+          'Disiplin terhadap tenggat waktu pengumpulan naskah.'
+        ],
+        benefits: ['Jam kerja sangat fleksibel', 'Pembayaran tepat waktu tiap tanggal 1', 'Byline nama penulis di artikel', 'Bonus traffic bulanan']
+      },
+      {
+        id: 7,
+        title: 'Finance & Admin Remote Staff',
+        company: 'Artha Solusi Bisnis',
+        initials: 'AS',
+        color: 'bg-teal-600',
+        category: 'Keuangan & Admin',
+        type: 'Full-time',
+        salaryMin: 6,
+        salaryMax: 9,
+        tags: ['Jurnal.id', 'Excel', 'Invoicing', 'Pajak Dasar'],
+        postedAt: '3 hari lalu',
+        timestamp: Date.now() - 72 * 3600 * 1000,
+        description: 'Mengelola pencatatan keuangan harian, penerbitan invoice klien, rekonsiliasi bank, serta administrasi penggajian tim secara rapi dan akurat.',
+        qualifications: [
+          'Lulusan D3/S1 Akuntansi, Manajemen, atau bidang terkait.',
+          'Mahir menggunakan Microsoft Excel / Google Sheets dan software akuntansi (Jurnal/Accurate).',
+          'Teliti, jujur, dan mampu bekerja mandiri.'
+        ],
+        benefits: ['WFH 5 hari kerja (Senin-Jumat)', 'Tunjangan internet & alat kantor', 'THR & bonus akhir tahun']
+      },
+      {
+        id: 8,
+        title: 'Social Media & Video Editor',
+        company: 'Ruang Kreatif Studio',
+        initials: 'RK',
+        color: 'bg-rose-600',
+        category: 'Desain & Kreatif',
+        type: 'Part-time',
+        salaryMin: 4.5,
+        salaryMax: 7,
+        tags: ['CapCut', 'Premiere Pro', 'TikTok', 'Reels'],
+        postedAt: '4 hari lalu',
+        timestamp: Date.now() - 96 * 3600 * 1000,
+        description: 'Mengedit konten video pendek (Reels/TikTok/Shorts) yang menarik, dinamis, dan sesuai tren terkini untuk meningkatkan engagement akun klien kami.',
+        qualifications: [
+          'Kreatif dan peka terhadap tren audio/editing di TikTok dan Instagram.',
+          'Mahir menggunakan Premiere Pro atau CapCut Desktop.',
+          'Mampu mengirimkan 15-20 video pendek per bulan.'
+        ],
+        benefits: ['100% Remote & fleksibel', 'Tidak perlu ngantor sama sekali', 'Peluang upgrade ke Full-time']
+      },
+      {
+        id: 9,
+        title: 'QA Automation Engineer',
+        company: 'Siber Guard Tech',
+        initials: 'SG',
+        color: 'bg-cyan-600',
+        category: 'IT & Tech',
+        type: 'Full-time',
+        salaryMin: 12,
+        salaryMax: 18,
+        tags: ['Cypress', 'Playwright', 'Selenium', 'CI/CD'],
+        postedAt: '5 hari lalu',
+        timestamp: Date.now() - 120 * 3600 * 1000,
+        description: 'Memastikan kualitas produk web dan API melalui pembuatan skrip pengujian otomatis yang terintegrasi dengan pipeline CI/CD kami.',
+        qualifications: [
+          'Pengalaman minimal 2 tahun sebagai QA Engineer / SDET.',
+          'Menguasai Playwright atau Cypress untuk E2E testing.',
+          'Terbiasa melaporkan bug dengan jelas di Jira atau Linear.'
+        ],
+        benefits: ['Full Remote WFH', 'Tunjangan perangkat & internet', 'Asuransi kesehatan keluarga']
+      },
+      {
+        id: 10,
+        title: 'Virtual Executive Assistant',
+        company: 'Global Venture ID',
+        initials: 'GV',
+        color: 'bg-indigo-800',
+        category: 'Keuangan & Admin',
+        type: 'Part-time',
+        salaryMin: 5.5,
+        salaryMax: 8.5,
+        tags: ['Notion', 'Google Workspace', 'Scheduling', 'Bahasa Inggris'],
+        postedAt: '6 hari lalu',
+        timestamp: Date.now() - 144 * 3600 * 1000,
+        description: 'Membantu Direktur dalam mengatur jadwal meeting, merangkum notulensi rapat, korespondensi email, dan pengelolaan dokumen di Notion secara remote.',
+        qualifications: [
+          'Sangat terorganisir, proaktif, dan menjaga kerahasiaan data.',
+          'Lancar berbahasa Inggris lisan maupun tulisan.',
+          'Fleksibel untuk komunikasi cepat pada jam kerja.'
+        ],
+        benefits: ['Bekerja 4-5 jam per hari dari rumah', 'Tunjangan pulsa & internet', 'Lingkungan kerja profesional & suportif']
+      }
+    ];
+
+    // State Aplikasi
+    let activeCategory = 'Semua';
+    let activeTab = 'all'; // 'all' atau 'saved'
+    let savedJobIds = JSON.parse(localStorage.getItem('remotekeria_saved_ids') || '[]');
+    let selectedJobId = null;
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoryPills();
+      updateSavedBadges();
+      applyFilters();
+
+      // Live search saat mengetik
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', () => {
+        const clearBtn = document.getElementById('clear-search-btn');
+        clearBtn.classList.toggle('hidden', searchInput.value.trim() === '');
+        applyFilters();
+      });
+    });
+
+    // Render tombol filter kategori
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        const classes = isActive
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-200'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900';
+        return `
+          <button 
+            onclick="selectCategory('${cat}')"
+            class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium border transition-all shrink-0 ${classes}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      applyFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      activeCategory = 'Semua';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.getElementById('type-filter').value = 'Semua';
+      document.getElementById('sort-filter').value = 'newest';
+      activeTab = 'all';
+      updateTabUI();
+      renderCategoryPills();
+      applyFilters();
+    }
+
+    function resetView() {
+      resetAllFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      updateTabUI();
+      applyFilters();
+    }
+
+    function updateTabUI() {
+      const navAll = document.getElementById('nav-all');
+      const navSaved = document.getElementById('nav-saved');
+      const mobAll = document.getElementById('mob-tab-all');
+      const mobSaved = document.getElementById('mob-tab-saved');
+      const heading = document.getElementById('list-heading');
+
+      if (activeTab === 'all') {
+        navAll.className = 'px-3.5 py-2 rounded-lg text-sm font-medium text-indigo-600 bg-indigo-50 transition-colors';
+        navSaved.className = 'relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors';
+        mobAll.className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm';
+        mobSaved.className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-slate-600';
+        heading.textContent = activeCategory === 'Semua' ? 'Semua Lowongan Remote' : `Lowongan: ${activeCategory}`;
+      } else {
+        navAll.className = 'px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors';
+        navSaved.className = 'relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 transition-colors';
+        mobAll.className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-slate-600';
+        mobSaved.className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm';
+        heading.textContent = 'Lowongan Tersimpan';
+      }
+    }
+
+    // Filter dan Urutkan Lowongan
+    function applyFilters() {
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const jobType = document.getElementById('type-filter').value;
+      const sortBy = document.getElementById('sort-filter').value;
+
+      let filtered = jobs.filter(job => {
+        if (activeTab === 'saved' && !savedJobIds.includes(job.id)) return false;
+        if (activeCategory !== 'Semua' && job.category !== activeCategory) return false;
+        if (jobType !== 'Semua' && job.type !== jobType) return false;
+
+        if (keyword) {
+          const matchTitle = job.title.toLowerCase().includes(keyword);
+          const matchCompany = job.company.toLowerCase().includes(keyword);
+          const matchTags = job.tags.some(t => t.toLowerCase().includes(keyword));
+          const matchCat = job.category.toLowerCase().includes(keyword);
+          if (!matchTitle && !matchCompany && !matchTags && !matchCat) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === 'newest') {
+        filtered.sort((a, b) => b.timestamp - a.timestamp);
+      } else if (sortBy === 'salary') {
+        filtered.sort((a, b) => b.salaryMax - a.salaryMax);
+      }
+
+      document.getElementById('hero-job-count').textContent = jobs.length;
+      document.getElementById('results-count').textContent = `${filtered.length} loker`;
+      if (activeTab === 'all') {
+        document.getElementById('list-heading').textContent = activeCategory === 'Semua' ? 'Semua Lowongan Remote' : `Lowongan: ${activeCategory}`;
+      }
+
+      renderJobs(filtered);
+    }
+
+    // Format gaji Rupiah
+    function formatSalary(min, max) {
+      return `Rp ${min} - ${max} jt/bln`;
+    }
+
+    // Render Kartu Lowongan
+    function renderJobs(list) {
+      const container = document.getElementById('jobs-container');
+      const emptyState = document.getElementById('empty-state');
+
+      if (list.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        if (activeTab === 'saved') {
+          document.getElementById('empty-title').textContent = 'Belum ada lowongan tersimpan';
+          document.getElementById('empty-desc').textContent = 'Klik ikon bookmark pada lowongan yang Anda minati untuk menyimpannya di sini.';
+        } else {
+          document.getElementById('empty-title').textContent = 'Tidak ada lowongan ditemukan';
+          document.getElementById('empty-desc').textContent = 'Coba ubah kata kunci pencarian atau reset filter kategori Anda.';
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.innerHTML = list.map(job => {
+        const isSaved = savedJobIds.includes(job.id);
+        return `
+          <article onclick="openDetailPanel(${job.id})" class="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-indigo-300 hover:shadow-md hover:shadow-indigo-100/60 transition-all cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl ${job.color} text-white font-bold text-base flex items-center justify-center shrink-0 shadow-sm">
+                    ${job.initials}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug text-base sm:text-[17px]">
+                      ${job.title}
+                    </h3>
+                    <p class="text-sm font-medium text-slate-500 mt-0.5">${job.company}</p>
+                  </div>
+                </div>
+                <button 
+                  onclick="event.stopPropagation(); toggleBookmark(${job.id})" 
+                  class="p-2 rounded-xl hover:bg-slate-100 transition-colors shrink-0 ${isSaved ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600'}"
+                  title="${isSaved ? 'Hapus dari tersimpan' : 'Simpan lowongan'}">
+                  <svg class="w-5 h-5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Badges -->
+              <div class="flex flex-wrap items-center gap-2 mt-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  ${formatSalary(job.salaryMin, job.salaryMax)}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700">
+                  ${job.category}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">
+                  ${job.type}
+                </span>
+              </div>
+
+              <!-- Skills Tags -->
+              <div class="flex flex-wrap gap-1.5 mt-3.5">
+                ${job.tags.map(tag => `
+                  <span class="px-2 py-0.5 rounded-md text-xs text-slate-500 bg-slate-50 border border-slate-200/70">#${tag}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Footer Card -->
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-slate-100 text-xs text-slate-400">
+              <span class="inline-flex items-center gap-1 text-emerald-600 font-medium">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+                100% Remote (WFH)
+              </span>
+              <span>Diposting ${job.postedAt}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Bookmark / Simpan Lowongan
+    function toggleBookmark(id) {
+      const idx = savedJobIds.indexOf(id);
+      if (idx === -1) {
+        savedJobIds.push(id);
+        showToast('Lowongan berhasil disimpan!', 'success');
+      } else {
+        savedJobIds.splice(idx, 1);
+        showToast('Lowongan dihapus dari daftar tersimpan.', 'info');
+      }
+      localStorage.setItem('remotekeria_saved_ids', JSON.stringify(savedJobIds));
+      updateSavedBadges();
+      applyFilters();
+      if (selectedJobId === id) {
+        updateDetailBookmarkIcon();
+      }
+    }
+
+    function toggleBookmarkFromDetail() {
+      if (selectedJobId !== null) toggleBookmark(selectedJobId);
+    }
+
+    function updateSavedBadges() {
+      const count = savedJobIds.length;
+      document.getElementById('saved-count-badge').textContent = count;
+      document.getElementById('mob-saved-count').textContent = count;
+      const badge = document.getElementById('saved-count-badge');
+      badge.className = count > 0
+        ? 'inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold rounded-full bg-indigo-600 text-white'
+        : 'inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold rounded-full bg-slate-200 text-slate-700';
+    }
+
+    // Panel Samping Detail Lowongan
+    function openDetailPanel(id) {
+      const job = jobs.find(j => j.id === id);
+      if (!job) return;
+      selectedJobId = id;
+
+      updateDetailBookmarkIcon();
+
+      document.getElementById('detail-content').innerHTML = `
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl ${job.color} text-white font-bold text-xl flex items-center justify-center shrink-0 shadow-sm">
+            ${job.initials}
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 leading-tight">${job.title}</h2>
+            <p class="text-sm font-medium text-slate-600 mt-1">${job.company} &bull; <span class="text-emerald-600">100% Remote (WFH)</span></p>
+            <p class="text-xs text-slate-400 mt-1">Diposting ${job.postedAt}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+          <div>
+            <span class="text-[11px] uppercase font-semibold text-slate-400">Estimasi Gaji</span>
+            <p class="text-sm font-bold text-emerald-700 mt-0.5">${formatSalary(job.salaryMin, job.salaryMax)}</p>
+          </div>
+          <div>
+            <span class="text-[11px] uppercase font-semibold text-slate-400">Tipe Kerja</span>
+            <p class="text-sm font-bold text-slate-800 mt-0.5">${job.type}</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <span class="text-[11px] uppercase font-semibold text-slate-400">Kategori</span>
+            <p class="text-sm font-bold text-indigo-600 mt-0.5">${job.category}</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 text-sm mb-2">Deskripsi Pekerjaan</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">${job.description}</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 text-sm mb-2.5">Kualifikasi</h4>
+          <ul class="space-y-2">
+            ${job.qualifications.map(q => `
+              <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                <svg class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>${q}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 text-sm mb-2.5">Benefit WFH & Fasilitas</h4>
+          <div class="flex flex-wrap gap-2">
+            ${job.benefits.map(b => `
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                ${b}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 text-sm mb-2">Skill yang Dibutuhkan</h4>
+          <div class="flex flex-wrap gap-1.5">
+            ${job.tags.map(t => `
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">${t}</span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-overlay').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function updateDetailBookmarkIcon() {
+      const btn = document.getElementById('detail-bookmark-btn');
+      const isSaved = savedJobIds.includes(selectedJobId);
+      btn.className = isSaved
+        ? 'p-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-600 transition-colors'
+        : 'p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors';
+      btn.innerHTML = `<svg class="w-5 h-5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>`;
+    }
+
+    function closeDetailPanel() {
+      document.getElementById('detail-overlay').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      selectedJobId = null;
+    }
+
+    // Modal Lamar Pekerjaan
+    function openApplyModal() {
+      const job = jobs.find(j => j.id === selectedJobId);
+      if (!job) return;
+      document.getElementById('apply-job-subtitle').textContent = `${job.title} di ${job.company}`;
+      document.getElementById('apply-modal').classList.remove('hidden');
+    }
+
+    function closeApplyModal() {
+      document.getElementById('apply-modal').classList.add('hidden');
+      document.getElementById('apply-form').reset();
+    }
+
+    function submitApplication(e) {
+      e.preventDefault();
+      const job = jobs.find(j => j.id === selectedJobId);
+      closeApplyModal();
+      closeDetailPanel();
+      showToast(`Lamaran untuk posisi ${job ? job.title : 'ini'} berhasil terkirim!`, 'success');
+    }
+
+    // Modal Pasang Loker Baru
+    function openPostJobModal() {
+      document.getElementById('post-job-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closePostJobModal() {
+      document.getElementById('post-job-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      document.getElementById('post-job-form').reset();
+    }
+
+    function submitNewJob(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-title').value.trim();
+      const company = document.getElementById('new-company').value.trim();
+      const category = document.getElementById('new-category').value;
+      const type = document.getElementById('new-type').value;
+      const salaryMin = parseFloat(document.getElementById('new-salary-min').value);
+      const salaryMax = parseFloat(document.getElementById('new-salary-max').value);
+      const tagsRaw = document.getElementById('new-tags').value;
+      const desc = document.getElementById('new-desc').value.trim();
+
+      const initials = company.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+      const palette = ['bg-indigo-600', 'bg-emerald-600', 'bg-blue-600', 'bg-violet-600', 'bg-teal-600', 'bg-rose-600'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+
+      const newJob = {
+        id: Date.now(),
+        title,
+        company,
+        initials,
+        color,
+        category,
+        type,
+        salaryMin: Math.min(salaryMin, salaryMax),
+        salaryMax: Math.max(salaryMin, salaryMax),
+        tags: tagsRaw.split(',').map(t => t.trim()).filter(Boolean),
+        postedAt: 'Baru saja',
+        timestamp: Date.now(),
+        description: desc,
+        qualifications: [
+          'Memiliki pengalaman relevan di bidangnya.',
+          'Mampu bekerja mandiri dan komunikatif dalam tim remote.',
+          'Memiliki perangkat kerja dan koneksi internet memadai.'
+        ],
+        benefits: ['100% Remote (WFH)', 'Jam kerja fleksibel', 'Tunjangan internet']
+      };
+
+      jobs.unshift(newJob);
+      closePostJobModal();
+      activeTab = 'all';
+      activeCategory = 'Semua';
+      renderCategoryPills();
+      updateTabUI();
+      applyFilters();
+      showToast(`Lowongan "${title}" berhasil dipublikasikan!`, 'success');
+    }
+
+    // Modal Info (Perusahaan & Tips WFH)
+    function showSectionInfo(section) {
+      const titleEl = document.getElementById('info-modal-title');
+      const bodyEl = document.getElementById('info-modal-body');
+
+      if (section === 'perusahaan') {
+        titleEl.textContent = 'Perusahaan Remote Terverifikasi';
+        const uniqueCompanies = [...new Map(jobs.map(j => [j.company, j])).values()];
+        bodyEl.innerHTML = `
+          <p class="text-slate-500 mb-3">Berikut adalah beberapa perusahaan yang sedang aktif membuka lowongan WFH di RemoteKerja.id:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${uniqueCompanies.map(c => `
+              <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+                <div class="w-9 h-9 rounded-lg ${c.color} text-white font-bold text-xs flex items-center justify-center shrink-0">${c.initials}</div>
+                <div class="min-w-0">
+                  <p class="font-semibold text-slate-800 text-sm truncate">${c.company}</p>
+                  <p class="text-xs text-slate-500">${c.category}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        titleEl.textContent = 'Tips Sukses Kerja WFH & Remote';
+        bodyEl.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100">
+              <h4 class="font-bold text-indigo-900 text-sm">1. Buat Ruang Kerja Khusus</h4>
+              <p class="text-xs text-indigo-700 mt-1">Pisahkan area kerja dengan tempat tidur agar fokus tetap terjaga dan otak mudah membedakan waktu kerja dan istirahat.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100">
+              <h4 class="font-bold text-emerald-900 text-sm">2. Kuasai Komunikasi Asinkron</h4>
+              <p class="text-xs text-emerald-700 mt-1">Tulis update progres secara jelas, ringkas, dan terstruktur di Slack, Notion, atau email agar tim tidak perlu terlalu sering meeting.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-slate-900 text-sm">3. Jaga Batasan Jam Kerja</h4>
+              <p class="text-xs text-slate-600 mt-1">Tetapkan jadwal mulai dan selesai kerja yang konsisten untuk mencegah burnout saat bekerja dari rumah.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-slate-900 text-white border-emerald-500/40'
+        : 'bg-white text-slate-800 border-slate-200';
+      const iconColor = type === 'success' ? 'text-emerald-400' : 'text-indigo-500';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium animate-fade-in ${colors}`;
+      toast.innerHTML = `
+        <svg class="w-4 h-4 ${iconColor} shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          ${type === 'success'
+            ? '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>'
+            : '<path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'}
+        </svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+  </script>
 </body>
 </html>
